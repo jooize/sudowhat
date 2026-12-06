@@ -73,7 +73,7 @@ printf '  sudowhat.url = "git+file:///x/sudowhat?ref=refs/tags/v1.2.2&rev=%s";\n
 stub="${tmp}/stub"
 mkdir -p -- "${stub}"
 printf '#!/bin/sh\necho "stub sudo: refusing $*" >&2\nexit 99\n' >"${stub}/sudo"
-chmod 755 -- "${stub}/sudo"
+chmod -- 755 "${stub}/sudo"
 export PATH="${stub}:${PATH}"
 
 line_of() { # <file> <label>: the first line that starts with <label>
